@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perdóname... ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        wine: { 50: '#fdf2f4', 100: '#fce7eb', 200: '#f9d0db', 300: '#f4a9bb', 400: '#ec7796', 500: '#e04a71', 600: '#cc2952', 700: '#ab1d43', 800: '#8f1b3e', 900: '#722f37', 950: '#4a0e20' },
+                        gold: { 400: '#D4AF37', 500: '#C5A028' },
+                    },
+                    fontFamily: {
+                        cursive: ['Great Vibes', 'cursive'],
+                        elegant: ['Playfair Display', 'serif'],
+                        body: ['Cormorant Garamond', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* ===== BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #0a0205;
+            color: #fff5f5;
+            overflow-x: hidden;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* ===== LOADING SCREEN ===== */
+        #loading-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: #0a0205;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 1s ease, visibility 1s ease;
+        }
+
+        #loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .loading-heart {
+            font-size: 4rem;
+            color: #cc2952;
+            animation: heartbeat 1s ease-in-out infinite;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            25% {
+                transform: scale(1.15);
+            }
+
+            40% {
+                transform: scale(1);
+            }
+
+            60% {
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg) scale(1);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.7;
+            }
+
+            90% {
+                opacity: 0.3;
+            }
+
+            100% {
+                transform: translateY(-10vh) translateX(var(--drift)) rotate(360deg) scale(var(--scale-end));
+                opacity: 0;
+            }
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0.2;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.8;
+                transform: scale(1.5);
+            }
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInLeft {
+            0% {
+                opacity: 0;
+                transform: translateX(-60px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse-glow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(204, 41, 82, 0.3), 0 0 60px rgba(204, 41, 82, 0.1);
+            }
+
+            50% {
+                box-shadow: 0 0 40px rgba(204, 41, 82, 0.5), 0 0 80px rgba(204, 41, 82, 0.2);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% center;
+            }
+
+            100% {
+                background-position: 200% center;
+            }
+        }
+
+        @keyframes breathe {
+
+            0%,
+            100% {
+                opacity: 0.6;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes explode-heart {
+            0% {
+                transform: translate(0, 0) scale(0);
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(1);
+                opacity: 0;
+            }
+        }
+
+        @keyframes typewriter {
+            from {
+                width: 0;
+            }
+
+            to {
+                width: 100%;
+            }
+        }
+
+        @keyframes blink-caret {
+            50% {
+                border-color: transparent;
+            }
+        }
+
+        @keyframes ripple {
+            0% {
+                transform: scale(0);
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        @keyframes countUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== FLOATING HEARTS ===== */
+        .floating-heart {
+            position: fixed;
+            z-index: 5;
+            pointer-events: none;
+            animation: float-up var(--duration) linear forwards;
+            will-change: transform, opacity;
+        }
+
+        /* ===== PARTICLE CANVAS ===== */
+        #particle-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* ===== VIGNETTE ===== */
+        .vignette {
+            position: fixed;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            background: radial-gradient(ellipse at center, transparent 40%, rgba(10, 2, 5, 0.7) 100%);
+        }
+
+        /* ===== SCROLL ANIMATIONS ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-80px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .reveal-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal-scale.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(3.5rem, 10vw, 8rem);
+            background: linear-gradient(135deg, #fff5f5, #ec7796, #cc2952, #ec7796, #fff5f5);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 6s ease infinite;
+            text-shadow: none;
+            filter: drop-shadow(0 0 30px rgba(204, 41, 82, 0.3));
+        }
+
+        .hero-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            color: #f4a9bb;
+            letter-spacing: 0.15em;
+            text-shadow: 0 0 20px rgba(236, 119, 150, 0.3);
+        }
+
+        /* ===== LETTER ===== */
+        .letter-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 3rem;
+            background: linear-gradient(145deg, rgba(74, 14, 32, 0.3), rgba(114, 47, 55, 0.15), rgba(74, 14, 32, 0.2));
+            border: 1px solid rgba(204, 41, 82, 0.2);
+            border-radius: 4px;
+            box-shadow: 0 0 60px rgba(204, 41, 82, 0.08), inset 0 0 60px rgba(204, 41, 82, 0.03);
+        }
+
+        .letter-container::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-family: 'Playfair Display', serif;
+            font-size: 6rem;
+            color: rgba(204, 41, 82, 0.15);
+            line-height: 1;
+        }
+
+        .letter-container::after {
+            content: '"';
+            position: absolute;
+            bottom: -60px;
+            right: 20px;
+            font-family: 'Playfair Display', serif;
+            font-size: 6rem;
+            color: rgba(204, 41, 82, 0.15);
+            line-height: 1;
+        }
+
+        .letter-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            line-height: 2;
+            color: #fce7eb;
+            text-shadow: 0 0 1px rgba(252, 231, 235, 0.3);
+        }
+
+        /* ===== FORGIVE BUTTON ===== */
+        .forgive-btn {
+            position: relative;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            padding: 1rem 3rem;
+            background: linear-gradient(135deg, #cc2952, #ab1d43);
+            color: #fff;
+            border: 2px solid rgba(236, 119, 150, 0.3);
+            border-radius: 50px;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            animation: pulse-glow 2s ease-in-out infinite;
+            letter-spacing: 0.05em;
+        }
+
+        .forgive-btn:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #e04a71, #cc2952);
+            border-color: rgba(236, 119, 150, 0.6);
+        }
+
+        .forgive-btn:active {
+            transform: scale(0.98);
+        }
+
+        .forgive-btn .ripple-effect {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            animation: ripple 0.8s ease-out forwards;
+            pointer-events: none;
+        }
+
+        /* ===== FORGIVEN MESSAGE ===== */
+        .forgiven-message {
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none;
+        }
+
+        .forgiven-message.show {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+
+        /* ===== COUNTER ===== */
+        .counter-box {
+            background: linear-gradient(145deg, rgba(74, 14, 32, 0.4), rgba(114, 47, 55, 0.2));
+            border: 1px solid rgba(204, 41, 82, 0.25);
+            border-radius: 16px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .counter-unit {
+            text-align: center;
+            min-width: 70px;
+        }
+
+        .counter-number {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff5f5, #f4a9bb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .counter-label {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.85rem;
+            color: #ec7796;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        /* ===== INFINITY ===== */
+        .infinity-symbol {
+            font-size: clamp(3rem, 8vw, 6rem);
+            background: linear-gradient(135deg, #D4AF37, #f4a9bb, #cc2952, #D4AF37);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 4s ease infinite;
+            filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.4));
+        }
+
+        /* ===== DIVIDER ===== */
+        .romantic-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin: 3rem 0;
+        }
+
+        .romantic-divider .line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(204, 41, 82, 0.4), transparent);
+        }
+
+        .romantic-divider .heart-icon {
+            color: #cc2952;
+            animation: breathe 3s ease infinite;
+        }
+
+        /* ===== MUSIC TOGGLE ===== */
+        .music-btn {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 100;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(74, 14, 32, 0.6);
+            border: 1px solid rgba(204, 41, 82, 0.3);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #ec7796;
+        }
+
+        .music-btn:hover {
+            background: rgba(204, 41, 82, 0.4);
+            transform: scale(1.1);
+            border-color: rgba(236, 119, 150, 0.6);
+        }
+
+        .music-btn.playing .music-bars {
+            display: flex;
+        }
+
+        .music-bars {
+            display: none;
+            align-items: flex-end;
+            gap: 2px;
+            height: 16px;
+        }
+
+        .music-bars span {
+            width: 3px;
+            background: #ec7796;
+            border-radius: 2px;
+            animation: musicBar 0.8s ease-in-out infinite alternate;
+        }
+
+        .music-bars span:nth-child(1) {
+            height: 6px;
+            animation-delay: 0s;
+        }
+
+        .music-bars span:nth-child(2) {
+            height: 12px;
+            animation-delay: 0.2s;
+        }
+
+        .music-bars span:nth-child(3) {
+            height: 8px;
+            animation-delay: 0.4s;
+        }
+
+        .music-bars span:nth-child(4) {
+            height: 14px;
+            animation-delay: 0.1s;
+        }
+
+        @keyframes musicBar {
+            0% {
+                height: 4px;
+            }
+
+            100% {
+                height: 16px;
+            }
+        }
+
+        /* ===== SCROLL INDICATOR ===== */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: fadeIn 2s ease 3s forwards, floatUpDown 2s ease-in-out infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatUpDown {
+
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .letter-container {
+                padding: 2rem 1.5rem;
+                margin: 0 1rem;
+            }
+
+            .counter-unit {
+                min-width: 55px;
+            }
+        }
+
+        /* ===== SELECTION ===== */
+        ::selection {
+            background: rgba(204, 41, 82, 0.4);
+            color: #fff;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0205;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #722f37;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #cc2952;
+        }
+
+        /* ===== FINAL QUOTE ===== */
+        .final-quote {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(1.8rem, 5vw, 3.5rem);
+            background: linear-gradient(135deg, #D4AF37, #fff5f5, #f4a9bb, #D4AF37);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 5s ease infinite;
+            filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.3));
+        }
+
+        /* ===== HEARTS EXPLOSION ===== */
+        .explosion-heart {
+            position: fixed;
+            z-index: 999;
+            font-size: var(--size);
+            animation: explode-heart 1.5s ease-out forwards;
+            pointer-events: none;
+        }
+
+        /* ===== SECTIONS GLOW ===== */
+        .section-glow {
+            position: relative;
+        }
+
+        .section-glow::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120%;
+            height: 120%;
+            background: radial-gradient(ellipse, rgba(204, 41, 82, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: -1;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="text-center">
+            <div class="loading-heart">❤️</div>
+            <p class="font-elegant text-wine-200 mt-4 text-lg" style="animation: breathe 2s ease infinite;">Cargando
+                sentimientos...</p>
+        </div>
+    </div>
+
+    <!-- Particle Canvas -->
+    <canvas id="particle-canvas"></canvas>
+    <div class="vignette"></div>
+
+    <!-- Music Toggle -->
+    <button class="music-btn" id="musicBtn" title="Música de fondo">
+        <i data-lucide="volume-2" class="w-5 h-5" id="musicIcon"></i>
+        <div class="music-bars" id="musicBars">
+            <span></span><span></span><span></span><span></span>
+        </div>
+    </button>
+
+    <audio id="bgMusic" loop>
+    <source src="extraño.mp3" type="audio/mpeg">
+</audio>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="relative min-h-screen flex flex-col items-center justify-center px-4 overflow-hidden" id="hero">
+        <!-- Ambient glow circles -->
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-wine-950/30 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-wine-800/20 rounded-full blur-3xl"></div>
+
+        <div class="relative z-10 text-center">
+            <div class="mb-6 opacity-0" id="hero-date" style="animation: fadeIn 2s ease 0.5s forwards;">
+                <p class="font-body text-wine-300 text-sm tracking-[0.3em] uppercase">Una carta desde el alma</p>
+            </div>
+
+            <h1 class="hero-title opacity-0" id="hero-title" style="animation: fadeInUp 2s ease 1s forwards;">
+                Perdóname…
+            </h1>
+
+            <div class="mt-6 opacity-0" style="animation: fadeInUp 2s ease 2s forwards;">
+                <p class="hero-subtitle">Desde lo más profundo de mi alma</p>
+            </div>
+
+            <div class="romantic-divider mt-10 opacity-0" style="animation: fadeIn 2s ease 2.5s forwards;">
+                <div class="line"></div>
+                <div class="heart-icon"><i data-lucide="heart" class="w-5 h-5"></i></div>
+                <div class="line"></div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator opacity-0" id="scrollIndicator">
+            <a href="#letter" class="flex flex-col items-center text-wine-400 hover:text-wine-300 transition-colors">
+                <span class="font-body text-xs tracking-widest uppercase mb-2">Lee mi corazón</span>
+                <i data-lucide="chevron-down" class="w-5 h-5"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- ===== LETTER SECTION ===== -->
+    <section class="relative py-20 px-4 section-glow" id="letter">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12 reveal">
+                <span class="font-body text-wine-400 tracking-[0.3em] uppercase text-sm">Mi verdad más sincera</span>
+            </div>
+
+            <div class="letter-container reveal">
+                <p class="letter-text mb-8">
+                    Quiero hablarte desde lo más profundo de mi alma, desde ese lugar donde no existen máscaras ni
+                    orgullo, donde solo habita la verdad de lo que siento por ti.
+                </p>
+
+                <div class="romantic-divider">
+                    <div class="line"></div>
+                    <div class="heart-icon text-sm"><i data-lucide="heart" class="w-3 h-3"></i></div>
+                    <div class="line"></div>
+                </div>
+
+                <p class="letter-text mb-8">
+                    Sé que cometí errores. Sé que hubo momentos en los que pude hacerlo mejor, en los que pude cuidarte
+                    más, entenderte más, amarte de una forma que te hiciera sentir segura y tranquila. Y aunque no puedo
+                    cambiar el pasado, sí puedo reconocerlo con humildad y decirte, de corazón: perdóname.
+                </p>
+
+                <div class="romantic-divider">
+                    <div class="line"></div>
+                    <div class="heart-icon text-sm"><i data-lucide="heart" class="w-3 h-3"></i></div>
+                    <div class="line"></div>
+                </div>
+
+                <p class="letter-text">
+                    No te escribo esto por impulso, ni por miedo a perderte, aunque perderte me dolería más de lo que
+                    imaginas. Te escribo porque te amo de verdad. Porque lo que siento por ti no ha cambiado; si acaso,
+                    con el tiempo solo se ha hecho más fuerte, más consciente, más profundo. Eres una parte de mí que no
+                    he podido apagar, una presencia que sigue viva en mis pensamientos, en mis recuerdos y en mis deseos
+                    más sinceros.
+                </p>
+
+                <div class="romantic-divider">
+                    <div class="line"></div>
+                    <div class="heart-icon text-sm"><i data-lucide="heart" class="w-3 h-3"></i></div>
+                    <div class="line"></div>
+                </div>
+
+                <p class="letter-text">
+                    Te quiero. Te quiero de una manera que va más allá de las palabras. Te quiero con mis virtudes y
+                    también con mis defectos. Te quiero en mis días buenos y en mis días difíciles. Te quiero incluso en
+                    el silencio, incluso en la distancia, incluso en la ausencia. Y por eso hoy me atrevo a pedirte algo
+                    que nace desde el corazón: perdóname.
+                </p>
+
+                <div class="romantic-divider">
+                    <div class="line"></div>
+                    <div class="heart-icon text-sm"><i data-lucide="heart" class="w-3 h-3"></i></div>
+                    <div class="line"></div>
+                </div>
+
+                <p class="letter-text">
+                    No porque crea que merezco tu perdón automáticamente, sino porque deseo de verdad reparar lo que se
+                    rompió. Porque deseo volver a construir, volver a demostrarte que mi amor por ti es real, que no es
+                    pasajero, que no depende del tiempo ni de las circunstancias.
+
+                    Sé que la misión nos separará por más de tres años. Y muchas personas verían eso como una barrera
+                    imposible. Pero para mí no lo es. Porque cuando uno ama de verdad, el tiempo deja de ser un enemigo.
+                    La distancia deja de ser un límite. Tres años no me asustan. Esperarte no me asusta. Al contrario,
+                    si esperar por ti es el precio de tener una oportunidad contigo, entonces lo haré con gusto..
+                </p>
+
+                <div class="romantic-divider">
+                    <div class="line"></div>
+                    <div class="heart-icon text-sm"><i data-lucide="heart" class="w-3 h-3"></i></div>
+                    <div class="line"></div>
+                </div>
+
+                <p class="letter-text">
+                    Te esperaré feliz. No desde la tristeza, no desde la obligación, sino desde el amor. Desde la
+                    esperanza de que algún día podamos volver a mirarnos y reconocer que este sentimiento sobrevivió a
+                    todo. Que sobrevivió al tiempo, a la distancia, a los errores y a las pruebas.
+                </p>
+
+                <div class="romantic-divider">
+                    <div class="line"></div>
+                    <div class="heart-icon text-sm"><i data-lucide="heart" class="w-3 h-3"></i></div>
+                    <div class="line"></div>
+                </div>
+
+                <p class="letter-text">
+                    No sé qué decidirás. No puedo exigirte nada. No puedo pedirte que olvides el dolor de un día para
+                    otro. Pero sí puedo prometerte algo: mi amor por ti es sincero. Mi deseo de arreglar las cosas es
+                    real. Y mi disposición para esperarte es infinita.
+                </p>
+
+                <div class="romantic-divider">
+                    <div class="line"></div>
+                    <div class="heart-icon text-sm"><i data-lucide="heart" class="w-3 h-3"></i></div>
+                    <div class="line"></div>
+                </div>
+
+                <p class="letter-text">
+                    Si algún día decides darme otra oportunidad, te prometo que la cuidaré como el regalo más valioso de
+                    mi vida. Y si decides no hacerlo, aun así agradeceré haberte amado, porque lo que siento por ti me
+                    enseñó lo que significa amar de verdad.
+                </p>
+
+                <div class="romantic-divider">
+                    <div class="line"></div>
+                    <div class="heart-icon text-sm"><i data-lucide="heart" class="w-3 h-3"></i></div>
+                    <div class="line"></div>
+                </div>
+
+                <p class="letter-text">
+                    Pero mientras exista una mínima posibilidad, aquí estaré. Esperando. Creyendo. Amándote.
+                </p>
+
+                <div class="romantic-divider">
+                    <div class="line"></div>
+                    <div class="heart-icon text-sm"><i data-lucide="heart" class="w-3 h-3"></i></div>
+                    <div class="line"></div>
+                </div>
+
+                <p class="letter-text">
+                    Porque aunque la misión nos separe, aunque pasen años, aunque el mundo cambie… mi corazón seguirá guardando un espacio que siempre será tuyo.
+                </p>
+
+                <div class="romantic-divider">
+                    <div class="line"></div>
+                    <div class="heart-icon text-sm"><i data-lucide="heart" class="w-3 h-3"></i></div>
+                    <div class="line"></div>
+                </div>
+
+                <p class="letter-text">
+                    Te amo. Y si me permites decirlo una vez más: perdóname… y déjame demostrarte que mi amor por ti sigue aquí, intacto.
+                </p>
+
+                <div class="romantic-divider">
+                    <div class="line"></div>
+                    <div class="heart-icon text-sm"><i data-lucide="heart" class="w-3 h-3"></i></div>
+                    <div class="line"></div>
+                </div>
+
+                <p class="letter-text text-center font-semibold text-lg" style="color: #ec7796;">
+                    No importa cuánto tarde, aquí estaré… esperando por ti, porque te amo de verdad.
+                </p>
+
+
+
+
+
+
+
+
+
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FORGIVE BUTTON SECTION ===== -->
+    <section class="relative py-24 px-4 section-glow" id="forgive">
+        <div class="max-w-2xl mx-auto text-center">
+            <div class="reveal mb-6">
+                <span class="font-body text-wine-400 tracking-[0.3em] uppercase text-sm">Una pregunta desde el
+                    corazón</span>
+            </div>
+
+            <div class="reveal mb-10">
+                <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-wine-700/30 to-wine-900/30 border border-wine-600/30 flex items-center justify-center mb-8"
+                    style="animation: pulse-glow 3s ease-in-out infinite;">
+                    <i data-lucide="heart" class="w-10 h-10 text-wine-400"></i>
+                </div>
+            </div>
+
+            <div id="forgiveContainer" class="reveal-scale">
+                <button class="forgive-btn" id="forgiveBtn">
+                    ¿Me perdonas?
+                </button>
+            </div>
+
+            <div class="forgiven-message mt-12" id="forgivenMessage">
+                <div class="mb-8">
+                    <span class="text-6xl mb-4 block">💜</span>
+                </div>
+                <h2 class="font-cursive text-5xl md:text-7xl mb-4" style="color: #ec7796;">
+                    Gracias…
+                </h2>
+                <p class="font-elegant text-xl md:text-2xl text-wine-200 mb-2">
+                    Siempre te esperaré ❤️
+                </p>
+                <p class="font-body text-wine-400 text-lg mt-4" style="animation: breathe 3s ease infinite;">
+                    Mi corazón es tuyo, hoy y siempre.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== COUNTER SECTION ===== -->
+    <section class="relative py-24 px-4 section-glow" id="counter">
+        <div class="max-w-3xl mx-auto text-center">
+            <div class="reveal mb-10">
+                <span class="font-body text-wine-400 tracking-[0.3em] uppercase text-sm">El tiempo que estoy dispuesto a
+                    esperar por ti</span>
+            </div>
+
+            <div class="reveal mb-12">
+                <div class="infinity-symbol">∞</div>
+                <p class="font-elegant text-2xl md:text-3xl text-wine-200 mt-2">Infinito</p>
+            </div>
+
+            <div class="counter-box reveal" id="counterBox">
+                <div class="grid grid-cols-4 gap-3 md:gap-6 mb-6" id="timer">
+                    <div class="counter-unit">
+                        <div class="counter-number" id="days">0</div>
+                        <div class="counter-label">Días</div>
+                    </div>
+                    <div class="counter-unit">
+                        <div class="counter-number" id="hours">0</div>
+                        <div class="counter-label">Horas</div>
+                    </div>
+                    <div class="counter-unit">
+                        <div class="counter-number" id="minutes">0</div>
+                        <div class="counter-label">Minutos</div>
+                    </div>
+                    <div class="counter-unit">
+                        <div class="counter-number" id="seconds">0</div>
+                        <div class="counter-label">Segundos</div>
+                    </div>
+                </div>
+                <div class="romantic-divider my-4">
+                    <div class="line"></div>
+                    <div class="heart-icon text-xs"><i data-lucide="heart" class="w-3 h-3"></i></div>
+                    <div class="line"></div>
+                </div>
+                <p class="font-body text-wine-300 text-sm tracking-wider">
+                    Y cada segundo que pasa, mi amor por ti crece más
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FINAL QUOTE SECTION ===== -->
+    <section class="relative py-28 px-4 section-glow" id="final">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="romantic-divider mb-12 reveal">
+                <div class="line"></div>
+                <div class="heart-icon"><i data-lucide="heart" class="w-5 h-5"></i></div>
+                <div class="line"></div>
+            </div>
+
+            <div class="reveal">
+                <blockquote class="final-quote mb-8">
+                    Mi amor por ti no conoce distancia ni tiempo.
+                </blockquote>
+            </div>
+
+            <div class="romantic-divider my-10 reveal">
+                <div class="line"></div>
+                <div class="heart-icon"><i data-lucide="heart" class="w-5 h-5"></i></div>
+                <div class="line"></div>
+            </div>
+
+            <div class="reveal mt-12">
+                <p class="font-body text-wine-400 text-lg tracking-wider">
+                    Con todo mi amor, hoy y siempre
+                </p>
+                <div class="mt-8" style="animation: heartbeat 2s ease-in-out infinite;">
+                    <span class="text-4xl">❤️</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="relative py-10 text-center border-t border-wine-900/30">
+        <p class="font-body text-wine-600 text-sm tracking-wider">
+            Hecho con amor verdadero 💔
+        </p>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // ===== LOADING SCREEN =====
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loading-screen').classList.add('hidden');
+                document.getElementById('scrollIndicator').style.animation = 'fadeIn 2s ease 0.5s forwards, floatUpDown 2s ease-in-out infinite';
+            }, 2000);
+        });
+
+        // ===== PARTICLE CANVAS =====
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.3;
+                this.speedY = (Math.random() - 0.5) * 0.3;
+                this.opacity = Math.random() * 0.5 + 0.1;
+                this.twinkleSpeed = Math.random() * 0.02 + 0.005;
+                this.twinkleOffset = Math.random() * Math.PI * 2;
+                this.color = Math.random() > 0.5
+                    ? `rgba(236, 119, 150, ${this.opacity})`
+                    : `rgba(212, 175, 55, ${this.opacity})`;
+            }
+            update(time) {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                const currentOpacity = this.opacity * (0.5 + 0.5 * Math.sin(time * this.twinkleSpeed + this.twinkleOffset));
+                this.currentOpacity = currentOpacity;
+
+                if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+                    this.reset();
+                }
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color.replace(/[\d.]+\)$/g, `${this.currentOpacity})`);
+                ctx.fill();
+
+                // Glow effect
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size * 3, 0, Math.PI * 2);
+                ctx.fillStyle = this.color.replace(/[\d.]+\)$/g, `${this.currentOpacity * 0.15})`);
+                ctx.fill();
+            }
+        }
+
+        // Create particles
+        const particleCount = Math.min(80, Math.floor(window.innerWidth / 15));
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new Particle());
+        }
+
+        let animTime = 0;
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            animTime += 0.016;
+            particles.forEach(p => {
+                p.update(animTime);
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // ===== FLOATING HEARTS =====
+        const heartSymbols = ['❤', '💕', '💖', '💗', '🤍', '💜', '♥'];
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+
+            const size = Math.random() * 16 + 10;
+            const duration = Math.random() * 10 + 12;
+            const drift = (Math.random() - 0.5) * 200;
+            const scaleEnd = Math.random() * 0.5 + 0.3;
+            const startX = Math.random() * window.innerWidth;
+
+            heart.style.left = startX + 'px';
+            heart.style.fontSize = size + 'px';
+            heart.style.setProperty('--duration', duration + 's');
+            heart.style.setProperty('--drift', drift + 'px');
+            heart.style.setProperty('--scale-end', scaleEnd);
+            heart.style.animationDuration = duration + 's';
+            heart.style.opacity = '0';
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), duration * 1000);
+        }
+
+        // Create hearts periodically
+        setInterval(createFloatingHeart, 3000);
+        // Initial burst
+        setTimeout(() => {
+            for (let i = 0; i < 5; i++) {
+                setTimeout(createFloatingHeart, i * 500);
+            }
+        }, 2500);
+
+        // ===== INTERSECTION OBSERVER (SCROLL REVEALS) =====
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal, .reveal-left, .reveal-scale').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ===== FORGIVE BUTTON =====
+        const forgiveBtn = document.getElementById('forgiveBtn');
+        const forgiveContainer = document.getElementById('forgiveContainer');
+        const forgivenMessage = document.getElementById('forgivenMessage');
+
+        forgiveBtn.addEventListener('click', (e) => {
+            // Ripple effect on button
+            const rect = forgiveBtn.getBoundingClientRect();
+            const ripple = document.createElement('span');
+            ripple.className = 'ripple-effect';
+            const size = Math.max(rect.width, rect.height);
+            ripple.style.width = ripple.style.height = size + 'px';
+            ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+            ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+            forgiveBtn.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 800);
+
+            // Create explosion of hearts
+            createHeartsExplosion(e.clientX, e.clientY);
+
+            // Hide button and show message
+            setTimeout(() => {
+                forgiveBtn.style.transition = 'all 0.8s ease';
+                forgiveBtn.style.opacity = '0';
+                forgiveBtn.style.transform = 'scale(0.8)';
+            }, 300);
+
+            setTimeout(() => {
+                forgiveBtn.style.display = 'none';
+                forgivenMessage.classList.add('show');
+            }, 1200);
+
+            // More hearts after
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => createFloatingHeart(), i * 200);
+            }
+        });
+
+        function createHeartsExplosion(x, y) {
+            const hearts = ['❤️', '💜', '💖', '💕', '💗', '🤍', '♥️'];
+            for (let i = 0; i < 25; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'explosion-heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+
+                const angle = (Math.PI * 2 * i) / 25;
+                const distance = Math.random() * 200 + 100;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance;
+                const size = Math.random() * 20 + 14;
+
+                heart.style.left = x + 'px';
+                heart.style.top = y + 'px';
+                heart.style.setProperty('--tx', tx + 'px');
+                heart.style.setProperty('--ty', ty + 'px');
+                heart.style.setProperty('--size', size + 'px');
+                heart.style.animationDelay = Math.random() * 0.3 + 's';
+
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 2000);
+            }
+        }
+
+        // ===== COUNTER =====
+        // Counting time since a meaningful moment (represents eternal waiting)
+        const targetDate = new Date('2030-02-13T00:00:00');
+
+function updateCounter() {
+    const now = new Date();
+    const diff = targetDate - now;
+
+    if (diff <= 0) {
+        document.getElementById('days').textContent = "0";
+        document.getElementById('hours').textContent = "00";
+        document.getElementById('minutes').textContent = "00";
+        document.getElementById('seconds').textContent = "00";
+        return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+    document.getElementById('days').textContent = days;
+    document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+    document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+}
+
+setInterval(updateCounter, 1000);
+updateCounter();
+
+       // ===== MUSIC TOGGLE (MP3 LOCAL) =====
+
+const musicBtn = document.getElementById('musicBtn');
+const musicIcon = document.getElementById('musicIcon');
+const musicBars = document.getElementById('musicBars');
+const bgMusic = document.getElementById('bgMusic');
+
+let isPlaying = false;
+
+musicBtn.addEventListener('click', async () => {
+    if (!isPlaying) {
+        try {
+            await bgMusic.play();
+            isPlaying = true;
+
+            musicBtn.classList.add('playing');
+            musicIcon.style.display = 'none';
+            musicBars.style.display = 'flex';
+
+        } catch (err) {
+            console.log("No se pudo reproducir el audio:", err);
+        }
+
+    } else {
+        bgMusic.pause();
+        bgMusic.currentTime = 0;
+        isPlaying = false;
+
+        musicBtn.classList.remove('playing');
+        musicIcon.style.display = 'block';
+        musicBars.style.display = 'none';
+    }
+});
+
+        // ===== PARALLAX EFFECT ON SCROLL =====
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            const hero = document.getElementById('hero');
+            if (hero) {
+                const heroContent = hero.querySelector('.relative.z-10');
+                if (heroContent) {
+                    heroContent.style.transform = `translateY(${scrollY * 0.3}px)`;
+                    heroContent.style.opacity = 1 - (scrollY / (window.innerHeight * 0.8));
+                }
+            }
+        });
+
+        // ===== CURSOR GLOW EFFECT =====
+        const cursorGlow = document.createElement('div');
+        cursorGlow.style.cssText = `
+            position: fixed;
+            width: 200px; height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(204, 41, 82, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 3;
+            transform: translate(-50%, -50%);
+            transition: left 0.3s ease, top 0.3s ease;
+        `;
+        document.body.appendChild(cursorGlow);
+
+        document.addEventListener('mousemove', (e) => {
+            cursorGlow.style.left = e.clientX + 'px';
+            cursorGlow.style.top = e.clientY + 'px';
+        });
+
+        // ===== SMOOTH ANCHOR SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ===== KEYBOARD SHORTCUT - Press 'H' for hearts =====
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'h' || e.key === 'H') {
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(createFloatingHeart, i * 200);
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
